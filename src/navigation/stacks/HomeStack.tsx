@@ -1,5 +1,7 @@
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import HomeMain from '../../screens/Home/HomeMain';
+import LoginAdmin from '../../screens/Home/LoginAdmin';
+import LoginUser from '../../screens/Home/LoginUser';
 
 const Stack = createNativeStackNavigator();
 
@@ -12,6 +14,8 @@ const HomeStack = () => {
         statusBarStyle: 'dark',
       }}>
       <Stack.Screen name="HomeMain" component={HomeMain} />
+      <Stack.Screen name="LoginAdmin" component={LoginAdmin} />
+      <Stack.Screen name="LoginUser" component={LoginUser} />
     </Stack.Navigator>
   );
 };
