@@ -59,7 +59,7 @@ const SignupUser = () => {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       className="h-screen">
       <ScrollView className="flex-grow">
-        <View className="h-full flex items-center p-5 bg-white">
+        <View className="h-screen flex items-center p-5 bg-white">
           <View className="h-28" />
           <Leaf size={100} color={'green'} />
           <Text className="text-black text-2xl text-center font-semibold font-lato-bold mt-5">
@@ -69,7 +69,7 @@ const SignupUser = () => {
           <Text className="text-black text-xl font-lato-bold mb-4">
             User Signup
           </Text>
-          <View className="w-full h-14 border border-gray-300 rounded-lg flex flex-row items-center mb-6 p-3">
+          <View className="w-full h-14 border border-gray-300 rounded-lg flex flex-row items-center mb-4 p-3">
             <User color="black" />
             <TextInput
               className="flex-1 h-14 ml-3 text-lg text-black"

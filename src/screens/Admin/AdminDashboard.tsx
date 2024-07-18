@@ -36,10 +36,10 @@ const AdminDashboard = () => {
 
   return (
     <View className="h-full bg-gray-100 p-5">
-      <Text className="text-2xl font-semibold text-center mb-5 text-black">
+      <Text className="text-2xl font-lato-bold text-center mb-5 text-black">
         All Users
       </Text>
-      <Text className="text-xl font-semibold text-center mb-5 text-black">
+      <Text className="text-xl font-lato-bold text-center mb-5 text-black">
         Welcome, Admin
       </Text>
       <FlatList
@@ -47,20 +47,23 @@ const AdminDashboard = () => {
         keyExtractor={item => item.id}
         renderItem={({item}) => (
           <View className="bg-white p-4 mb-2 rounded-lg">
-            <Text className="text-lg text-black">Email: {item.email}</Text>
-            <Text className="text-sm text-gray-600">
+            <Text className="text-lg text-black font-lato-regular">
+              Email: {item.email}
+            </Text>
+            <Text className="text-sm text-gray-600 font-lato-regular">
               Username: {item.username}
             </Text>
-            <Text className="text-sm text-gray-600">
+            <Text className="text-sm text-gray-600 font-lato-regular">
               Created At: {item.createdAt?.toDate().toLocaleString()}
             </Text>
           </View>
         )}
       />
       <Pressable
+        android_ripple={{color: 'gray'}}
         onPress={handleLogout}
-        className="w-full h-14 bg-red-400 rounded-lg flex items-center justify-center font-lato-bold mb-5">
-        <Text className="text-white text-lg font-semibold">Logout</Text>
+        className="w-full h-14 bg-red-400 rounded-lg flex items-center justify-center mb-5">
+        <Text className="text-white text-lg font-lato-bold">Logout</Text>
       </Pressable>
     </View>
   );
