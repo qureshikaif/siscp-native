@@ -9,7 +9,7 @@ import {
   Platform,
   ScrollView,
 } from 'react-native';
-import {Leaf} from 'lucide-react-native';
+import {Leaf, Lock, Mail} from 'lucide-react-native';
 import {useStore} from '../../store';
 
 const LoginAdmin = () => {
@@ -42,24 +42,30 @@ const LoginAdmin = () => {
           <Text className="text-black text-xl font-lato-bold mb-4">
             Admin Login
           </Text>
-          <TextInput
-            className="w-full h-14 border border-gray-300 rounded-lg p-3 mb-4 text-lg text-black placeholder:text-black"
-            placeholder="Email"
-            value={email}
-            onChangeText={setEmail}
-            keyboardType="email-address"
-            autoCapitalize="none"
-            placeholderTextColor={'black'}
-          />
-          <TextInput
-            className="w-full h-14 border border-gray-300 rounded-lg p-3 mb-6 text-lg text-black"
-            placeholder="Password"
-            value={password}
-            onChangeText={setPassword}
-            secureTextEntry
-            autoCapitalize="none"
-            placeholderTextColor={'black'}
-          />
+          <View className="w-full h-14 border border-gray-300 rounded-lg flex flex-row items-center mb-4 p-3">
+            <Mail color="black" />
+            <TextInput
+              className="flex-1 ml-3 h-14 text-lg text-black"
+              placeholder="Email"
+              value={email}
+              onChangeText={setEmail}
+              keyboardType="email-address"
+              autoCapitalize="none"
+              placeholderTextColor={'black'}
+            />
+          </View>
+          <View className="w-full h-14 border border-gray-300 rounded-lg flex flex-row items-center mb-6 p-3">
+            <Lock color="black" />
+            <TextInput
+              className="flex-1 h-14 ml-3 text-lg text-black"
+              placeholder="Password"
+              value={password}
+              onChangeText={setPassword}
+              secureTextEntry
+              autoCapitalize="none"
+              placeholderTextColor={'black'}
+            />
+          </View>
           <Pressable
             onPress={handleLogin}
             android_ripple={{color: 'gray'}}
