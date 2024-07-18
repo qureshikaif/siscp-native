@@ -2,7 +2,7 @@ import {View, Text, Pressable, ImageBackground} from 'react-native';
 import {Leaf} from 'lucide-react-native';
 import {NavigationProp, useNavigation} from '@react-navigation/native';
 
-const BackgroundImage = require('../../assets/images/bg-1.jpg');
+const BackgroundImage = require('../../assets/images/bg-2.jpg');
 
 type NavigationType = {
   LoginAdmin: undefined;

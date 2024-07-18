@@ -11,7 +11,7 @@ const HomeStack = () => {
     <Stack.Navigator
       screenOptions={{
         headerShown: false,
-        statusBarColor: 'green',
+        statusBarColor: '#000',
         statusBarStyle: 'light',
       }}>
       <Stack.Screen name="HomeMain" component={HomeMain} />
