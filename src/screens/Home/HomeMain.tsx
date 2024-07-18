@@ -2,7 +2,7 @@ import {View, Text, Pressable, ImageBackground} from 'react-native';
 import {Leaf} from 'lucide-react-native';
 import {NavigationProp, useNavigation} from '@react-navigation/native';
 
-const BackgroundImage = require('../../assets/images/bg-2.jpg');
+const BackgroundImage = require('../../assets/images/bg-2-blur.jpg');
 
 type NavigationType = {
   LoginAdmin: undefined;
@@ -25,7 +25,7 @@ const HomeMain = () => {
             onPress={() => navigation.navigate('LoginUser')}
             className="p-4 rounded-lg bg-green-600"
             android_ripple={{color: 'gray'}}>
-            <Text className="text-white font-lato-bold text-xl">
+            <Text className="text-white font-lato-bold text-lg">
               Login as user
             </Text>
           </Pressable>
@@ -33,7 +33,7 @@ const HomeMain = () => {
             onPress={() => navigation.navigate('LoginAdmin')}
             className="p-4 rounded-lg bg-green-600"
             android_ripple={{color: 'gray'}}>
-            <Text className="text-white font-lato-bold text-xl">
+            <Text className="text-white font-lato-bold text-lg">
               Login as admin
             </Text>
           </Pressable>
@@ -45,7 +45,7 @@ const HomeMain = () => {
           onPress={() => navigation.navigate('SignupUser')}
           className="py-4 px-16 rounded-lg bg-green-600"
           android_ripple={{color: 'gray'}}>
-          <Text className="text-white font-lato-bold text-xl">
+          <Text className="text-white font-lato-bold text-lg">
             Create a new account
           </Text>
         </Pressable>
