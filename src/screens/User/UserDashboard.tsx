@@ -1,5 +1,5 @@
 import React, {useState, useEffect} from 'react';
-import {View, Text, TouchableOpacity, Alert} from 'react-native';
+import {View, Text, Pressable, Alert} from 'react-native';
 import {
   Flame,
   GlassWater,
@@ -18,7 +18,7 @@ const UserDashboard = () => {
   useEffect(() => {
     const user = auth().currentUser;
     if (user) {
-      setUserEmail(user.email);
+      setUserEmail(user.displayName);
     }
   }, []);
 
@@ -43,11 +43,7 @@ const UserDashboard = () => {
           Welcome, {userEmail}
         </Text>
       ) : null}
-      <TouchableOpacity
-        onPress={handleLogout}
-        className="w-full h-14 bg-red-500 rounded-lg flex items-center justify-center font-lato-bold mb-5">
-        <Text className="text-black text-lg font-semibold">Logout</Text>
-      </TouchableOpacity>
+
       <View className="flex items-center mb-10">
         <View className="bg-yellow-200 p-5 rounded-full">
           <Leaf size={40} color={'green'} />
@@ -55,30 +51,35 @@ const UserDashboard = () => {
         <TextRegular className="TextRegular-lg mt-2" text="Humidity: 26" />
       </View>
       <View className="flex flex-row flex-wrap justify-around">
-        <TouchableOpacity className="bg-red-200 p-5 rounded-full items-center mb-5">
+        <Pressable className="bg-red-200 p-5 rounded-full items-center mb-5">
           <Thermometer size={40} color={'red'} />
           <TextRegular className="TextRegular-lg mt-2" text="Temperature: 32" />
-        </TouchableOpacity>
-        <TouchableOpacity className="bg-green-200 p-5 rounded-full items-center mb-5">
+        </Pressable>
+        <Pressable className="bg-green-200 p-5 rounded-full items-center mb-5">
           <GlassWater size={40} color={'green'} />
           <TextRegular className="text-lg mt-2" text="Soil Moisture: 30" />
-        </TouchableOpacity>
-        <TouchableOpacity className="bg-gray-200 p-5 rounded-full items-center mb-5">
+        </Pressable>
+        <Pressable className="bg-gray-200 p-5 rounded-full items-center mb-5">
           <Thermometer size={40} color={'gray'} />
           <TextRegular className="text-lg mt-2" text="Soil Temp: 19" />
-        </TouchableOpacity>
-        <TouchableOpacity className="bg-purple-200 p-5 rounded-full items-center mb-5">
+        </Pressable>
+        <Pressable className="bg-purple-200 p-5 rounded-full items-center mb-5">
           <GlassWater size={40} color={'purple'} />
           <TextRegular className="text-lg mt-2" text="Soil PH: 2" />
-        </TouchableOpacity>
-        <TouchableOpacity className="bg-blue-200 p-5 rounded-full items-center mb-5">
+        </Pressable>
+        <Pressable className="bg-blue-200 p-5 rounded-full items-center mb-5">
           <MessageCircleWarning size={40} color={'blue'} />
           <TextRegular className="text-lg mt-2" text="Intrusion: False" />
-        </TouchableOpacity>
-        <TouchableOpacity className="bg-red-200 p-5 rounded-full items-center mb-5">
+        </Pressable>
+        <Pressable className="bg-red-200 p-5 rounded-full items-center mb-5">
           <Flame size={40} color={'red'} />
           <TextRegular className="text-lg mt-2" text="Fire: False" />
-        </TouchableOpacity>
+        </Pressable>
+        <Pressable
+          onPress={handleLogout}
+          className="w-full h-14 bg-red-400 rounded-lg flex items-center justify-center font-lato-bold mb-5">
+          <Text className="text-white text-lg font-semibold">Logout</Text>
+        </Pressable>
       </View>
     </View>
   );
