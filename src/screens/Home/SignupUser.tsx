@@ -2,8 +2,14 @@ import React, {useState} from 'react';
 import {View, Text, TextInput, Pressable, Alert} from 'react-native';
 import {Leaf} from 'lucide-react-native';
 import auth from '@react-native-firebase/auth';
+import {NavigationProp, useNavigation} from '@react-navigation/native';
+
+type NavigationType = {
+  LoginUser: undefined;
+};
 
 const SignupUser = () => {
+  const navigation = useNavigation<NavigationProp<NavigationType>>();
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -18,7 +24,8 @@ const SignupUser = () => {
       await user.updateProfile({
         displayName: username,
       });
-      Alert.alert('Signup Successful', `Welcome ${user.displayName}`);
+      Alert.alert('Signup Successful');
+      navigation.navigate('LoginUser');
     } catch (error: any) {
       Alert.alert('Signup Error', error.message);
     }

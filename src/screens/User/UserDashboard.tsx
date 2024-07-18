@@ -1,5 +1,5 @@
-import React from 'react';
-import {View, Text, TouchableOpacity} from 'react-native';
+import React, {useState, useEffect} from 'react';
+import {View, Text, TouchableOpacity, Alert} from 'react-native';
 import {
   Flame,
   GlassWater,
@@ -7,14 +7,47 @@ import {
   MessageCircleWarning,
   Thermometer,
 } from 'lucide-react-native';
+import auth from '@react-native-firebase/auth';
 import TextRegular from '../../components/ui/TextRegular';
+import {useStore} from '../../store';
 
 const UserDashboard = () => {
+  const store = useStore();
+  const [userEmail, setUserEmail] = useState<string | null>('');
+
+  useEffect(() => {
+    const user = auth().currentUser;
+    if (user) {
+      setUserEmail(user.email);
+    }
+  }, []);
+
+  const handleLogout = async () => {
+    try {
+      await auth().signOut();
+      store.setRole('');
+      store.setAuthenticated(false);
+      Alert.alert('Logout Successful', 'You have been logged out.');
+    } catch (error: any) {
+      Alert.alert('Logout Error', error.message);
+    }
+  };
+
   return (
     <View className="h-full bg-gray-100 p-5">
       <Text className="text-2xl font-semibold text-center mb-5 text-black">
         Live Sensor Data
       </Text>
+      {userEmail ? (
+        <Text className="text-xl font-semibold text-center mb-5 text-black">
+          Welcome, {userEmail}
+        </Text>
+      ) : null}
+      <TouchableOpacity
+        onPress={handleLogout}
+        className="w-full h-14 bg-red-500 rounded-lg flex items-center justify-center font-lato-bold mb-5">
+        <Text className="text-black text-lg font-semibold">Logout</Text>
+      </TouchableOpacity>
       <View className="flex items-center mb-10">
         <View className="bg-yellow-200 p-5 rounded-full">
           <Leaf size={40} color={'green'} />
