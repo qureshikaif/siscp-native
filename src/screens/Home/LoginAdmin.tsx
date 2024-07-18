@@ -1,17 +1,21 @@
-import {useState} from 'react';
+import React, {useState} from 'react';
 import {View, Text, TextInput, Pressable, Alert} from 'react-native';
 import {Leaf} from 'lucide-react-native';
+import {useStore} from '../../store';
 
 const LoginAdmin = () => {
+  const store = useStore();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
   const handleLogin = () => {
-    // Handle login logic here
-    Alert.alert(
-      'Login Button Pressed',
-      `Email: ${email}, Password: ${password}`,
-    );
+    if (email === 'admin' && password === 'admin') {
+      Alert.alert('Login Successful', 'You are now logged in as admin.');
+      store.setRole('Admin');
+      store.setAuthenticated(true);
+    } else {
+      Alert.alert('Login Failed', 'Invalid email or password.');
+    }
   };
 
   return (
