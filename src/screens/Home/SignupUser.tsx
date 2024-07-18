@@ -7,8 +7,7 @@ const SignupUser = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
-  const handleLogin = () => {
-    // Handle login logic here
+  const handleSignup = () => {
     Alert.alert(
       'Login Button Pressed',
       `Email: ${email}, Password: ${password}`,
@@ -54,7 +53,7 @@ const SignupUser = () => {
         placeholderTextColor={'black'}
       />
       <Pressable
-        onPress={handleLogin}
+        onPress={handleSignup}
         android_ripple={{color: 'gray'}}
         className="w-full h-14 bg-green-500 rounded-lg flex items-center justify-center font-lato-bold">
         <Text className="text-white text-lg font-semibold">Signup</Text>

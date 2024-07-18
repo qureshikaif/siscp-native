@@ -7,7 +7,6 @@ const LoginUser = () => {
   const [password, setPassword] = useState('');
 
   const handleLogin = () => {
-    // Handle login logic here
     Alert.alert(
       'Login Button Pressed',
       `Email: ${email}, Password: ${password}`,
