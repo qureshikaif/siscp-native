@@ -1,0 +1,66 @@
+import React, {useState} from 'react';
+import {View, Text, TextInput, Pressable, Alert} from 'react-native';
+import {Leaf} from 'lucide-react-native';
+
+const SignupUser = () => {
+  const [username, setUsername] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+
+  const handleLogin = () => {
+    // Handle login logic here
+    Alert.alert(
+      'Login Button Pressed',
+      `Email: ${email}, Password: ${password}`,
+    );
+  };
+
+  return (
+    <View className="h-screen flex items-center p-5 bg-white">
+      <View className="h-28" />
+      <Leaf size={100} color={'green'} />
+      <Text className="text-black text-2xl text-center font-semibold font-lato-bold mt-5">
+        Smart Irrigation System & Crop Prediction
+      </Text>
+      <View className="h-10" />
+      <Text className="text-black text-xl font-lato-bold mb-4">
+        User Signup
+      </Text>
+      <TextInput
+        className="w-full h-14 border border-gray-300 rounded-lg p-3 mb-4 text-lg text-black"
+        placeholder="Username"
+        value={username}
+        onChangeText={setUsername}
+        keyboardType="default"
+        autoCapitalize="none"
+        placeholderTextColor={'black'}
+      />
+      <TextInput
+        className="w-full h-14 border border-gray-300 rounded-lg p-3 mb-4 text-lg text-black"
+        placeholder="Email"
+        value={email}
+        onChangeText={setEmail}
+        keyboardType="email-address"
+        autoCapitalize="none"
+        placeholderTextColor={'black'}
+      />
+      <TextInput
+        className="w-full h-14 border border-gray-300 rounded-lg p-3 mb-6 text-lg text-black"
+        placeholder="Password"
+        value={password}
+        onChangeText={setPassword}
+        secureTextEntry
+        autoCapitalize="none"
+        placeholderTextColor={'black'}
+      />
+      <Pressable
+        onPress={handleLogin}
+        android_ripple={{color: 'gray'}}
+        className="w-full h-14 bg-green-500 rounded-lg flex items-center justify-center font-lato-bold">
+        <Text className="text-white text-lg font-semibold">Signup</Text>
+      </Pressable>
+    </View>
+  );
+};
+
+export default SignupUser;
