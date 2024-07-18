@@ -8,6 +8,7 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   Platform,
+  ActivityIndicator,
 } from 'react-native';
 import {Leaf} from 'lucide-react-native';
 import auth from '@react-native-firebase/auth';
@@ -23,9 +24,11 @@ const SignupUser = () => {
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const handleSignup = async () => {
     try {
+      setLoading(true);
       // Create user with email and password
       const userCredential = await auth().createUserWithEmailAndPassword(
         email,
@@ -42,10 +45,11 @@ const SignupUser = () => {
         username: username,
         createdAt: firestore.FieldValue.serverTimestamp(),
       });
-
-      Alert.alert('Signup Successful', `Welcome ${user.email}`);
+      setLoading(false);
+      Alert.alert('Success', 'Your account has been created successfully');
       navigation.navigate('LoginUser');
     } catch (error: any) {
+      setLoading(false);
       Alert.alert('Signup Error', error.message);
     }
   };
@@ -96,7 +100,11 @@ const SignupUser = () => {
             onPress={handleSignup}
             android_ripple={{color: 'gray'}}
             className="w-full h-14 bg-green-500 rounded-lg flex items-center justify-center font-lato-bold">
-            <Text className="text-white text-lg font-semibold">Signup</Text>
+            {loading ? (
+              <ActivityIndicator size="large" color="#fff" />
+            ) : (
+              <Text className="text-white text-lg font-semibold">Signup</Text>
+            )}
           </Pressable>
         </View>
       </ScrollView>

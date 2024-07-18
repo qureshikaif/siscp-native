@@ -8,6 +8,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
+  ActivityIndicator,
 } from 'react-native';
 import {Leaf} from 'lucide-react-native';
 import auth from '@react-native-firebase/auth';
@@ -17,16 +18,20 @@ const LoginUser = () => {
   const store = useStore();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const handleLogin = async () => {
     try {
+      setLoading(true);
       // Sign in with email and password
       await auth().signInWithEmailAndPassword(email, password);
+      setLoading(false);
       Alert.alert('Login Successful', 'Welcome back!');
       store.setRole('user');
       store.setAuthenticated(true);
     } catch (error: any) {
       // Handle errors here
+      setLoading(false);
       if (error.code === 'auth/user-not-found') {
         Alert.alert('Login Error', 'User not found. Please check your email.');
       } else if (error.code === 'auth/invalid-credential') {
@@ -74,7 +79,11 @@ const LoginUser = () => {
             onPress={handleLogin}
             android_ripple={{color: 'gray'}}
             className="w-full h-14 bg-green-500 rounded-lg flex items-center justify-center font-lato-bold">
-            <Text className="text-white text-lg font-semibold">Login</Text>
+            {loading ? (
+              <ActivityIndicator size="large" color="#fff" />
+            ) : (
+              <Text className="text-white text-lg font-semibold">Login</Text>
+            )}
           </Pressable>
         </View>
       </ScrollView>
