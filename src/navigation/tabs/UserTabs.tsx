@@ -1,14 +1,13 @@
 import React from 'react';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {View} from 'react-native';
-import HomeStack from '../stacks/HomeStack';
-
 import {BookOpen, Home, Trophy, User2} from 'lucide-react-native';
+import UserHomeStack from '../stacks/User/UserHomeStack';
 
 const Tab = createBottomTabNavigator();
 
 const icons: {[index: string]: any} = {
-  Home: Home,
+  UserHome: Home,
   Feed: BookOpen,
   Rewards: Trophy,
   Profile: User2,
@@ -36,12 +35,12 @@ const TabBarIcon = (focused: boolean, routeName: string) => {
   return <IconSource width={25} height={25} color={'black'} />;
 };
 
-const screens = [{name: 'Home', component: HomeStack}];
+const screens = [{name: 'UserHome', component: UserHomeStack}];
 
 export const UserTabs = () => {
   return (
     <Tab.Navigator
-      initialRouteName="Home"
+      initialRouteName="UserHome"
       screenOptions={({route}) => ({
         tabBarIcon: ({focused}) => TabBarIcon(focused, route.name),
         tabBarShowLabel: false,
