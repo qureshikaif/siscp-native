@@ -1,17 +1,27 @@
 import React, {useState} from 'react';
 import {View, Text, TextInput, Pressable, Alert} from 'react-native';
 import {Leaf} from 'lucide-react-native';
+import auth from '@react-native-firebase/auth';
 
 const SignupUser = () => {
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
-  const handleSignup = () => {
-    Alert.alert(
-      'Login Button Pressed',
-      `Email: ${email}, Password: ${password}`,
-    );
+  const handleSignup = async () => {
+    try {
+      const userCredential = await auth().createUserWithEmailAndPassword(
+        email,
+        password,
+      );
+      const user = userCredential.user;
+      await user.updateProfile({
+        displayName: username,
+      });
+      Alert.alert('Signup Successful', `Welcome ${user.displayName}`);
+    } catch (error: any) {
+      Alert.alert('Signup Error', error.message);
+    }
   };
 
   return (

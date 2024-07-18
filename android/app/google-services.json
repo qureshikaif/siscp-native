@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "438894527010",
+    "project_id": "siscp-461d3",
+    "storage_bucket": "siscp-461d3.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:438894527010:android:b7cb02289870b2965cc07b",
+        "android_client_info": {
+          "package_name": "com.leaflink"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCh08rF4Pxmr3EGZ8_ISgoBLTJVK2MnLaQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

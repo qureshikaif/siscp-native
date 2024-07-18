@@ -1,16 +1,31 @@
 import React, {useState} from 'react';
 import {View, Text, TextInput, Pressable, Alert} from 'react-native';
 import {Leaf} from 'lucide-react-native';
+import auth from '@react-native-firebase/auth';
+import {useStore} from '../../store';
 
 const LoginUser = () => {
+  const store = useStore();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
-  const handleLogin = () => {
-    Alert.alert(
-      'Login Button Pressed',
-      `Email: ${email}, Password: ${password}`,
-    );
+  const handleLogin = async () => {
+    try {
+      // Sign in with email and password
+      await auth().signInWithEmailAndPassword(email, password);
+      Alert.alert('Login Successful', 'Welcome back!');
+      store.setRole('user');
+      store.setAuthenticated(true);
+    } catch (error: any) {
+      // Handle errors here
+      if (error.code === 'auth/user-not-found') {
+        Alert.alert('Login Error', 'User not found. Please check your email.');
+      } else if (error.code === 'auth/invalid-credential') {
+        Alert.alert('Login Error', 'Incorrect password. Please try again.');
+      } else {
+        Alert.alert('Login Error', error.message);
+      }
+    }
   };
 
   return (
